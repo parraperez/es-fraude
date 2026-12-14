@@ -1,0 +1,8 @@
+<resources>
+    <color name="brand">#1565C0</color>
+    <color name="risk_low">#2E7D32</color>
+    <color name="risk_medium">#F9A825</color>
+    <color name="risk_high">#EF6C00</color>
+    <color name="risk_very_high">#C62828</color>
+    <color name="ic_launcher_background">#1565C0</color>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <!--
+        Enlace de donación (PayPal, Ko-fi, Buy Me a Coffee, Mercado Pago, etc.).
+        Déjalo vacío para ocultar el botón de donación.
+        Ejemplo: https://ko-fi.com/tu_usuario
+    -->
+    <string name="donation_url" translatable="false"></string>
+</resources>

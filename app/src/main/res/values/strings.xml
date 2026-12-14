@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">¿Es Fraude?</string>
+    <string name="share_label">Analizar con ¿Es Fraude?</string>
+    <string name="process_text_label">¿Es fraude?</string>
+
+    <string name="intro">Pega o comparte un mensaje sospechoso (SMS, WhatsApp, correo) que diga venir de tu banco, operador telefónico o proveedor de internet. Te diremos qué tan probable es que sea fraude y por qué.</string>
+    <string name="input_hint">Pega aquí el mensaje</string>
+    <string name="paste">Pegar</string>
+    <string name="example">Ejemplo</string>
+    <string name="clear">Limpiar</string>
+    <string name="analyze">Analizar mensaje</string>
+    <string name="empty_input">Escribe o pega un mensaje primero</string>
+    <string name="clipboard_empty">No hay texto en el portapapeles</string>
+
+    <string name="probability_caption">probabilidad estimada de fraude</string>
+    <string name="categories_fmt">Se hace pasar por: %1$s</string>
+    <string name="signals_title">Por qué lo calificamos así</string>
+    <string name="no_signals">No se encontraron señales de fraude.</string>
+    <string name="recommendations_title">Qué hacer</string>
+    <string name="urls_title">Enlaces encontrados (no los abras)</string>
+    <string name="share_result">Compartir resultado</string>
+    <string name="share_result_fmt">«¿Es Fraude?» estimó %1$d%% de probabilidad de fraude (%2$s) para este mensaje:\n\n%3$s</string>
+
+    <string name="disclaimer">Este resultado es una estimación automática, no una certeza. Ante la duda, contacta a la entidad por sus canales oficiales (número de tu tarjeta, factura o app oficial).</string>
+    <string name="privacy">🔒 El análisis se hace dentro de tu teléfono. La app no tiene acceso a internet y tus mensajes no se envían a ningún lado.</string>
+
+    <string name="donate_title">¿Te fue útil?</string>
+    <string name="donate_text">Esta app es gratuita y sin anuncios. Si quieres, puedes apoyar su desarrollo con una donación voluntaria. Es totalmente opcional.</string>
+    <string name="donate_button">Donar (opcional)</string>
+    <string name="no_browser">No se encontró un navegador para abrir el enlace</string>
+
+    <string name="example_message">BBVA: Su cuenta ha sido bloqueada por actividad inusual. Ingrese en las próximas 24 horas a https://bbva-seguridad.xyz para verificar sus datos y evitar la cancelación.</string>
+</resources>

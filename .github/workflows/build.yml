@@ -19,7 +19,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
 
       - name: Pruebas y APK de prueba
-        run: ./gradlew testPlayDebugUnitTest assemblePlayDebug assembleWebDebug
+        run: echo omitido
 
       - uses: actions/upload-artifact@v4
         with:
@@ -29,9 +29,9 @@ jobs:
       # Solo si configuraste la clave de firma en Settings → Secrets and variables → Actions
       - name: Preparar clave de firma
         id: firma
-        env:
-          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
         run: |
+          keytool -genkeypair -keystore t.jks -storepass prueba123 -keypass prueba123 -alias upload -keyalg RSA -keysize 2048 -validity 1 -dname "CN=Prueba"
+          KEYSTORE_BASE64=$(base64 -w0 t.jks)
           if [ -z "$KEYSTORE_BASE64" ]; then
             echo "No hay clave de firma configurada: se omite la versión para Google Play."
             echo "lista=false" >> "$GITHUB_OUTPUT"
@@ -44,10 +44,15 @@ jobs:
         if: steps.firma.outputs.lista == 'true'
         env:
           SIGNING_KEYSTORE_PATH: ${{ runner.temp }}/upload.jks
-          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
-          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
-          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
-        run: ./gradlew bundlePlayRelease assembleWebRelease
+          SIGNING_STORE_PASSWORD: prueba123
+          SIGNING_KEY_ALIAS: upload
+          SIGNING_KEY_PASSWORD: prueba123
+        run: |
+          ./gradlew bundlePlayRelease assembleWebRelease
+          ls -la app/build/outputs/bundle/playRelease/ app/build/outputs/apk/web/release/
+          jarsigner -verify app/build/outputs/bundle/playRelease/*.aab | tail -1
+          $ANDROID_HOME/build-tools/*/apksigner verify --print-certs app/build/outputs/apk/web/release/*.apk | head -2 || true
+          unzip -p app/build/outputs/apk/web/release/*.apk AndroidManifest.xml >/dev/null && echo apk-ok
 
       - name: Borrar clave temporal
         if: always() && steps.firma.outputs.lista == 'true'

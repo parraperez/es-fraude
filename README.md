@@ -34,9 +34,17 @@ Edita `app/src/main/res/values/config.xml` y pon tu enlace (Ko-fi, PayPal, Merca
 
 Si lo dejas vacío, el botón de donación no aparece.
 
-> **Ojo con Google Play:** si publicas en Play Store, las donaciones al desarrollador
-> deben hacerse con *Google Play Billing*; un enlace externo de donación puede ser
-> rechazado. Fuera de Play (APK directo, F-Droid, tu web) el enlace externo no tiene problema.
+Hay dos versiones de la app:
+
+| Versión | Botón de donación | Para |
+|---|---|---|
+| `play` | Oculto siempre (política de pagos de Google Play) | Google Play |
+| `web` | Visible si hay enlace | Tu web, APK directo |
+
+## Publicar en Google Play
+
+Sigue la guía [`docs/PUBLICAR-EN-GOOGLE-PLAY.md`](docs/PUBLICAR-EN-GOOGLE-PLAY.md).
+Los textos de la ficha y los gráficos están en [`docs/`](docs/).
 
 ## Compilar
 
@@ -45,15 +53,15 @@ Si lo dejas vacío, el botón de donación no aparece.
 **Opción B — Terminal** (con Android SDK instalado):
 
 ```bash
-./gradlew assembleDebug
-# APK en app/build/outputs/apk/debug/app-debug.apk
+./gradlew assemblePlayDebug assembleWebDebug
+# APKs en app/build/outputs/apk/<versión>/debug/
 ```
 
 **Opción C — Sin instalar nada:** sube el proyecto a GitHub. El workflow
 `.github/workflows/build.yml` compila automáticamente y deja el APK en
-*Actions → (última ejecución) → Artifacts → EsFraude-apk*.
+*Actions → (última ejecución) → Artifacts → EsFraude-apk-prueba*.
 
-Pruebas del motor de análisis: `./gradlew testDebugUnitTest`
+Pruebas del motor de análisis: `./gradlew testPlayDebugUnitTest`
 
 ## Estructura
 

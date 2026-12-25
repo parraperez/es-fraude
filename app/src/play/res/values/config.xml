@@ -1,0 +1,8 @@
+<resources>
+    <!--
+        Versión Google Play: el enlace de donación queda vacío (botón oculto), porque la
+        política de pagos de Google Play no permite donaciones al desarrollador con enlaces
+        externos. El enlace para la versión "web" se configura en src/main/res/values/config.xml.
+    -->
+    <string name="donation_url" translatable="false"></string>
+</resources>
